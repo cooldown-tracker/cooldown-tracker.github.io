@@ -169,6 +169,7 @@ footer .dc:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
   h1 { font-size: 36px; }
   .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .nav { display: none; }
+  .top .btn { margin-left: auto; } /* без меню кнопка «Завантажити» прижата к правому краю */
 }
 @media (max-width: 600px) { .plans { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
@@ -187,6 +188,14 @@ footer .dc:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
   .legal-body td { padding: 2px 0; border: 0; }
   .legal-body td:first-child { margin-bottom: 2px; font-weight: 600; color: var(--fg); }
   .legal-body td[data-h]:not(:first-child)::before { content: attr(data-h) ": "; color: var(--dim); }
+}
+@media (max-width: 380px) {
+  /* узкие телефоны: логотип и кнопка помещаются в одну строку без наложения */
+  .top .wrap { gap: 8px; }
+  .brand { font-size: 17px; gap: 8px; }
+  .brand img { width: 26px; height: 26px; }
+  .top .btn { padding: 7px 11px; font-size: 14px; }
+  .top .btn svg { display: none; }
 }
 </style>
 </head>
