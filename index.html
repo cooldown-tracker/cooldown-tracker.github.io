@@ -93,6 +93,7 @@ h2 { margin: 0 0 10px; font-size: 34px; line-height: 1.15; font-weight: 700; tex
   border-radius: 50%; font-weight: 700; color: var(--green); background: rgba(76, 175, 61, .15); }
 .steps h3 { margin: 0 0 6px; font-size: 19px; font-weight: 700; }
 .steps p { margin: 0; font-size: 15px; color: var(--muted); }
+.steps p.step-hint { margin-top: 10px; font-size: 14px; color: var(--dim); }
 .step-dl { display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; padding: 8px 14px; border-radius: 4px; font-weight: 600; text-decoration: none;
   color: var(--green); background: var(--green-bg); box-shadow: inset 0 0 0 1px var(--green-line); transition: background .2s; }
 .step-dl:hover { background: rgba(76, 175, 61, .3); }
@@ -338,8 +339,10 @@ footer .dc:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
       <h2>Як встановити</h2>
       <p class="sec-lead">Кілька хвилин — і персонажі вже в застосунку.</p>
       <ol class="steps">
-        <li><h3>Завантажте</h3><p><a class="step-dl" href="https://github.com/cooldown-tracker/cooldown-tracker.github.io/releases/latest/download/CooldownTracker-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CooldownTracker</a></p></li>
-        <li><h3>Запустіть</h3><p>Після встановлення застосунок відкриється сам.</p></li>
+        <li><h3>Завантажте</h3><p><a class="step-dl" href="https://github.com/cooldown-tracker/cooldown-tracker.github.io/releases/latest/download/CooldownTracker-Setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CooldownTracker</a></p>
+          <p class="step-hint">Браузер може попередити, що файл завантажують нечасто, — натисніть «Зберегти».</p></li>
+        <li><h3>Запустіть</h3><p>Після встановлення застосунок відкриється сам.</p>
+          <p class="step-hint">Синє вікно «Windows захистив ваш ПК» — натисніть «Докладніше», потім «Виконати».</p></li>
         <li><h3>Увійдіть через Discord</h3><p>Від Discord передається лише ваш ідентифікатор та ім’я.</p></li>
         <li><h3>Вкажіть папку гри WoW</h3><p>Аддон встановиться автоматично. Додайте акаунти, зайдіть у гру й вийдіть або введіть /reload — персонажі з’являться у додатку.</p></li>
       </ol>
@@ -352,6 +355,12 @@ footer .dc:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
       <div class="faq">
         <details><summary>Чи безпечно це для акаунта гри?</summary>
           <p>Застосунок не втручається в роботу гри: він читає файли, які записує аддон CooldownTracker, і нічого не змінює в грі, крім установки самого аддона. Паролі акаунтів гри зберігаються лише на вашому ПК.</p></details>
+        <details><summary>Чому браузер і Windows попереджають про файл?</summary>
+          <div class="faq-a">
+            <p>CooldownTracker — новий застосунок без платного сертифіката підпису, тому браузер і Windows його ще не знають і перепитують. Завантажуйте його лише з цього сайту.</p>
+            <p>Браузер: у списку завантажень натисніть «Зберегти». В Edge — «…» → «Зберегти», далі «Показати більше» → «Усе одно зберегти».</p>
+            <p>Windows: у синьому вікні «Windows захистив ваш ПК» — «Докладніше» → «Виконати».</p>
+          </div></details>
         <details><summary>Що доступно безкоштовно?</summary>
           <div class="faq-a">
             <p class="free-note">До 1 лютого 2027 року весь функціонал працює без підписки.</p>
