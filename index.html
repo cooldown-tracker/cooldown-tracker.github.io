@@ -67,6 +67,12 @@ h1 { margin: 0 0 18px; font-size: 48px; line-height: 1.08; font-weight: 700; tex
 .points { grid-template-columns: repeat(2, max-content); gap: 6px 28px; margin: -14px 0 28px; font-size: 18px; color: var(--fg); }
 .shot { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #111; box-shadow: 0 24px 60px rgba(0, 0, 0, .55); }
 .hero .shot { transform: perspective(1400px) rotateY(-4deg); }
+/* Знімки на ПК: клік — плавно збільшити на весь екран (скрипт унизу); на телефоні — як були */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) { main .shot img { cursor: zoom-in; } }
+.zoom-bg { position: fixed; inset: 0; z-index: 90; background: rgba(5, 5, 5, .86); cursor: zoom-out; opacity: 0; transition: opacity .32s ease; }
+.zoom-bg.on { opacity: 1; }
+.zoom-img { position: fixed; z-index: 91; max-width: none; margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #111;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .7); cursor: zoom-out; transform-origin: 50% 50%; }
 
 /* Розділи */
 section { padding-block: 56px; scroll-margin-top: 70px; }
@@ -483,6 +489,66 @@ for (const d of document.querySelectorAll('.faq details')) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ov.hidden) close(); });
   const hash = location.hash.slice(1);
   if (hash === 'terms' || hash === 'privacy') open(hash);
+}
+
+// Знімки на ПК: клік — знімок плавно збільшується до розміру екрана; клік, Esc, прокрутка або зміна розміру вікна — назад
+{
+  const pc = matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(.4, 0, .2, 1)';
+  const MS = 360;
+  let cur = null;
+  // де знімок на сторінці: розмір без нахилу (знімок угорі повернутий), центр — як на екрані, нахил — його ж
+  const from = (img) => {
+    const r = img.getBoundingClientRect();
+    const w = img.offsetWidth;
+    const h = img.offsetHeight;
+    const t = getComputedStyle(img.closest('.shot')).transform;
+    return { left: r.left + r.width / 2 - w / 2, top: r.top + r.height / 2 - h / 2, width: w, height: h, transform: t === 'none' ? 'none' : t };
+  };
+  const to = (img) => {
+    const k = Math.min((innerWidth - 80) / img.naturalWidth, (innerHeight - 80) / img.naturalHeight, 1);
+    const width = Math.round(img.naturalWidth * k);
+    const height = Math.round(img.naturalHeight * k);
+    return { left: (innerWidth - width) / 2, top: (innerHeight - height) / 2, width, height, transform: 'none' };
+  };
+  const px = (b) => ({ left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px`, transform: b.transform });
+  const open = (img) => {
+    const bg = document.createElement('div');
+    bg.className = 'zoom-bg';
+    const big = img.cloneNode();
+    big.className = 'zoom-img';
+    big.removeAttribute('loading');
+    big.alt = img.alt;
+    const a = from(img);
+    const b = to(img);
+    Object.assign(big.style, px(b));
+    document.body.append(bg, big);
+    img.style.visibility = 'hidden';
+    cur = { img, bg, big, anim: null };
+    requestAnimationFrame(() => bg.classList.add('on'));
+    if (!calm.matches) cur.anim = big.animate([px(a), px(b)], { duration: MS, easing: EASE });
+  };
+  const close = (quick = false) => {
+    if (!cur) return;
+    const { img, bg, big, anim } = cur;
+    cur = null;
+    const done = () => { bg.remove(); big.remove(); img.style.visibility = ''; };
+    if (anim) anim.cancel();
+    bg.classList.remove('on');
+    if (quick || calm.matches) { done(); return; }
+    const back = big.animate([px(to(img)), px(from(img))], { duration: MS - 40, easing: EASE, fill: 'forwards' });
+    back.onfinish = done;
+  };
+  document.addEventListener('click', (e) => {
+    if (cur) { if (e.target === cur.bg || e.target === cur.big) close(); return; }
+    const img = e.target.closest('main .shot img');
+    if (img && pc.matches && img.naturalWidth) open(img);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  addEventListener('wheel', () => close(), { passive: true });
+  addEventListener('scroll', () => close(), { passive: true });
+  addEventListener('resize', () => close(true));
 }
 </script>
 </body>
